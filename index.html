@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Mercado | Sector Cafetero Providencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#1A0F0A',
+                        cream: '#FDFBF7',
+                        coffee: '#C08E5B',
+                        latte: '#EADBC8',
+                        sage: '#7B8A74',
+                        burnt: '#B35A38',
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1A0F0A;
+            overflow-x: hidden;
+        }
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65536' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .editorial-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .editorial-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .competitor-card:hover .card-image {
+            transform: scale(1.05);
+        }
+        .modal-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(26, 15, 10, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C08E5B;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <div class="grain"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center backdrop-blur-md bg-cream/80 border-b border-espresso/10">
+        <span class="font-display text-xl font-bold tracking-tighter italic">Análisis <span class="text-coffee font-normal not-italic">/ Mercado Cafetero</span></span>
+        <div class="hidden md:flex space-x-8 text-xs uppercase tracking-widest font-semibold">
+            <a href="#directorio" class="hover:text-coffee transition-colors">Competidores</a>
+            <a href="#insights" class="hover:text-coffee transition-colors">Conclusiones</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex flex-col justify-center items-start px-6 md:px-20 pt-20 overflow-hidden">
+        <div class="absolute top-20 right-[-10%] w-1/2 h-1/2 bg-latte rounded-full blur-3xl opacity-50 -z-10"></div>
+        <div class="absolute bottom-10 left-[-5%] w-64 h-64 bg-sage/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-5xl">
+            <p class="text-burnt font-semibold uppercase tracking-widest text-sm mb-4 editorial-reveal" style="transition-delay: 0.1s;">Proyecto de Investigación de Mercado 2026</p>
+            <h1 class="font-display text-6xl md:text-9xl font-bold leading-none mb-8 editorial-reveal" style="transition-delay: 0.2s;">
+                Estudio de <br><span class="italic text-coffee">Competitividad.</span>
+            </h1>
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-8 editorial-reveal" style="transition-delay: 0.3s;">
+                <p class="text-lg md:text-xl text-stone-600 max-w-xl leading-relaxed">
+                    Análisis estratégico de la saturación y oferta del sector cafetero en Providencia, evaluando 11 competidores clave para identificar brechas de oportunidad y optimizar el modelo de precios.
+                </p>
+                <a href="#directorio" class="bg-espresso text-cream px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-coffee transition-all hover:scale-105">
+                    Ver Análisis <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Metrics Quick View -->
+    <section class="px-6 md:px-20 py-20 border-t border-espresso/10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="editorial-reveal" style="transition-delay: 0.1s;">
+                <span class="text-4xl font-display font-bold text-coffee">11</span>
+                <p class="text-sm uppercase tracking-wide font-semibold text-stone-500 mt-2">Muestra de Competidores</p>
+                <div class="w-12 h-1 bg-coffee mt-4"></div>
+            </div>
+            <div class="editorial-reveal" style="transition-delay: 0.2s;">
+                <span class="text-4xl font-display font-bold text-coffee">Manuel Montt</span>
+                <p class="text-sm uppercase tracking-wide font-semibold text-stone-500 mt-2">Zona de Mayor Densidad</p>
+                <div class="w-12 h-1 bg-coffee mt-4"></div>
+            </div>
+            <div class="editorial-reveal" style="transition-delay: 0.3s;">
+                <span class="text-4xl font-display font-bold text-coffee">Sostenible / Salud</span>
+                <p class="text-sm uppercase tracking-wide font-semibold text-stone-500 mt-2">Segmento en Crecimiento</p>
+                <div class="w-12 h-1 bg-coffee mt-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitor Directory -->
+    <section id="directorio" class="px-6 md:px-20 py-20 bg-white">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <div class la-max-w-2xl">
+                <h2 class="font-display text-5xl font-bold mb-4 tracking-tight">Matriz de <br>Competidores</h2>
+                <p class="text-stone-500">Explora la oferta detallada de cada establecimiento para analizar la competitividad de precios.</p>
+            </div>
+            <div class="text-right">
+                <span class="text-xs font-bold uppercase tracking-widest text-stone-400">Área de estudio:</span>
+                <span class="block text-sm font-semibold">Providencia, Santiago</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+            <!-- The cards are rendered via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Strategic Insights -->
+    <section id="insights" class="px-6 md:px-20 py-24 bg-espresso text-cream overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-coffee/10 skew-x-12 translate-x-20"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto">
+            <h2 class="font-display text-5xl md:text-7xl font-bold mb-16 text-center tracking-tight">
+                Conclusiones <span class="italic text-coffee">Estratégicas</span>
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="space-y-12">
+                    <div class="editorial-reveal">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="w-8 h-8 bg-coffee rounded-full flex items-center justify-center text-xs font-bold">01</span>
+                            <h4 class="text-xl font-bold uppercase tracking-widest">Saturación de Producto</h4>
+                        </div>
+                        <p class="text-stone-400 leading-relaxed">
+                            Se identifica que el <strong class="text-cream">Avocado Toast</strong> y el <strong class="text-cream">Latte</strong> son productos estándar en la zona. La diferenciación competitiva reside actualmente en la "Gastronomía de Autor" y la repostería especializada (sin azúcar/vegana).
+                        </p>
+                    </div>
+
+                    <div class="editorial-reveal">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="w-8 h-8 bg-coffee rounded-full flex items-center justify-center text-xs font-bold">02</span>
+                            <h4 class="text-xl font-bold uppercase tracking-widest">Análisis de Precios</h4>
+                        </div>
+                        <p class="text-stone-400 leading-relaxed">
+                            Existe una brecha marcada entre la oferta <strong class="text-cream">Low-Cost</strong> y la <strong class="text-cream">Ultra-Premium</strong>. Un posicionamiento de "Valor Agregado" con calidad superior pero precios competitivos representa una oportunidad de mercado.
+                        </p>
+                    </div>
+
+                    <div class="editorial-reveal">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="w-8 h-8 bg-coffee rounded-full flex items-center justify-center text-xs font-bold">03</span>
+                            <h4 class="text-xl font-bold uppercase tracking-widest">Tendencias Detectadas</h4>
+                        </div>
+                        <p class="text-stone-400 leading-relaxed">
+                            El consumidor de la zona muestra una preferencia creciente por el <strong class="text-cream">Blue Matcha</strong> y la alimentación funcional. Se recomienda integrar opciones sostenibles en la oferta base.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-cream/5 p-8 rounded-3xl border border-coffee/20 backdrop-blur-sm editorial-reveal">
+                    <h4 class="font-display text-3xl font-bold mb-8 text-coffee italic">Matriz de Posicionamiento</h4>
+                    <div class="space-y-6">
+                        <div class="group cursor-pointer p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Minimalismo / Salud</span>
+                                <span class="text-xs text-coffee font-bold uppercase">Saturado</span>
+                            </div>
+                            <div class="w-full bg-stone-800 h-2 mt-3 rounded-full overflow-hidden">
+                                <div class="bg-coffee h-full w-4/5"></div>
+                            </div>
+                        </div>
+                        <div class="group cursor-pointer p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Gourmet / Experimental</span>
+                                <span class="text-xs text-coffee font-bold uppercase">Oportunidad</span>
+                            </div>
+                            <div class="w-full bg-stone-800 h-2 mt-3 rounded-full overflow-hidden">
+                                <div class="bg-coffee h-full w-1/3"></div>
+                            </div>
+                        </div>
+                        <div class="group cursor-pointer p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Clásico / Masivo</span>
+                                <span class="text-xs text-coffee font-bold uppercase">Saturado</span>
+                            </div>
+                            <div class="w-full bg-stone-800 h-2 mt-3 rounded-full overflow-hidden">
+                                <div class="bg-coffee h-full w-3/4"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 p-6 bg-burnt/20 rounded-2xl border border-burnt/30 text-center">
+                        <p class="text-sm italic text-stone-300">
+                            "La ventaja competitiva no radica en el precio, sino en la especialización de la oferta y la experiencia del usuario."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="px-6 md:px-20 py-12 border-t border-espresso/10 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-xs uppercase tracking-widest text-stone-400 font-bold">&copy; 2026 Estudio de Mercado Académico</p>
+        <div class="flex space-x-6">
+            <a href="#" class="text-stone-400 hover:text-coffee transition-colors"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-stone-400 hover:text-coffee transition-colors"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-stone-400 hover:text-coffee transition-colors"><i class="fas fa-envelope"></i></a>
+        </div>
+    </footer>
+
+    <!-- Full Menu Modal -->
+    <div id="menu-modal" class="fixed inset-0 z-[100] hidden opacity-0 modal-transition pointer-events-none flex items-center justify-center p-4 md:p-10">
+        <div class="absolute inset-0 bg-espresso/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-cream w-full max-w-5xl h-full max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col modal-transition transform translate-y-10 opacity-0">
+            <div class="p-6 md:p-10 border-b border-espresso/10 flex justify-between items-center bg-white">
+                <div>
+                    <h3 id="modal-title" class="font-display text-3xl md:text-4xl font-bold text-espresso italic">Nombre Cafetería</h3>
+                    <p id="modal-address" class="text-stone-500 flex items-center mt-1"><i class="fas fa-location-dot mr-2 text-coffee"></i> Dirección</p>
+                </div>
+                <button onclick="closeModal()" class="w-12 h-12 rounded-full bg-espresso text-cream hover:bg-coffee transition-colors flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="flex-1 overflow-y-auto p-6 md:p-10 custom-scrollbar grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Categories will be injected here -->
+            </div>
+        </div>
+    </div >
+
+    <script>
+        const competitors = [
+            {
+                id: 'botanica',
+                name: 'Cafetería Botánica Coffee & Concept',
+                address: 'Manuel Montt 760, Providencia',
+                color: 'bg-sage',
+                image: 'https://images.unsplash.com/photo-1554118272-3470ef075f0f?auto=format&fit=crop&q=80&w=800',
+                tag: 'Concept Store',
+                summary: { forte: 'Pastelería Vegana', key: 'Desayuno para 2', range: 'Medio-Alto' },
+                menu: {
+                    'Cafés y Bebidas': [
+                        { item: 'Ristretto', price: '$2.500', desc: 'Corto y concentrado' },
+                        { item: 'Lungo', price: '$2.500', desc: 'Suave con más cafeína' },
+                        { item: 'Americano', price: '$2.500 / $2.700', desc: 'Sabor suave' },
+                        { item: 'Latte', price: '$3.600', desc: 'Suave y cremoso' },
+                        { item: 'Affogato', price: '$3.900', desc: 'Helado de vainilla con espresso' }
+                    ],
+                    'Sándwiches y Colación': [
+                        { item: 'Desayuno para 2', price: '$14.900', desc: 'Cafés, jugos, omelette, tostadas, torta y muffin' },
+                        { item: 'Mechada Luco', price: '$7.500', desc: 'Carne mechada' },
+                        { item: 'Tostadas con Palta', price: '$4.100', desc: 'Pan tostado con palta' }
+                    ],
+                    'Pastelería Vegana': [
+                        { item: 'Lemon', price: '$3.800', desc: 'Bizcocho de limón con glaseado' },
+                        { item: 'Brownie Carrot Cake', price: '$3.600', desc: 'Zanahoria húmedo con nueces' },
+                        { item: 'Aikeke', price: '$3.500', desc: 'Lúcuma relleno con manjar vegano' }
+                    ]
+                }
+            },
+            {
+                id: 'emilia',
+                name: 'Café Emilia',
+                address: 'Manuel Montt 728, Providencia',
+                color: 'bg-coffee',
+                image: 'https://images.unsplash.com/photo-1495470480795-616751137a4c?auto=format&fit=crop&q=80&w=800',
+                tag: 'Efficient',
+                summary: { forte: 'Cold Brew / Matcha', key: 'Espresso Competitivo', range: 'Accesible' },
+                menu: {
+                    'Bebidas Calientes': [
+                        { item: 'Espresso', price: '$1.950', desc: 'Sencillo' },
+                        { item: 'Americano', price: '$2.200', desc: 'Diluido con agua' },
+                        { item: 'Latte', price: '$3.100', desc: 'Leche vaporizada' },
+                        { item: 'Matcha Latte', price: '$3.300', desc: 'Té matcha con leche' }
+                    ],
+                    'Helados y Fríos': [
+                        { item: 'Ice Latte', price: '$3.100', desc: 'Frío con hielo' },
+                        { item: 'Cold Brew', price: '$3.200', desc: 'Extracción en frío' },
+                        { item: 'Helado Simple', price: '$1.500', desc: '1 bocado' }
+                    ],
+                    'Salado y Dulce': [
+                        { item: 'Croissant Jamón Queso', price: '$2.650', desc: 'Relleno clásico' },
+                        { item: 'Pollo Palta Masa Madre', price: '$4.150', desc: 'Sándwich gourmet' },
+                        { item: 'Cheesecake', price: '$3.500', desc: 'Del día' }
+                    ]
+                }
+            },
+            {
+                id: 'vainilla',
+                name: 'Heladería y Cafetería Vainilla',
+                address: 'Manuel Montt 570, Providencia',
+                color: 'bg-latte',
+                image: 'https://images.unsplash.com/photo-1563373012-89679a6a13e2?auto=format&fit=crop&q=80&w=800',
+                tag: 'Dessert Hub',
+                summary: { forte: 'Helados Artesanales', key: 'Packs de Dulces', range: 'Medio' },
+                menu: {
+                    'Helados Artesanales': [
+                        { item: 'Helado Pote 473cc', price: '$8.600', desc: 'Fabricado por Vainilla' },
+                        { item: 'Pack 2 potes', price: '$15.490', desc: 'A elección' },
+                        { item: 'Cono barquillo', price: '$380', desc: 'Crocante' }
+                    ],
+                    'Pastelería': [
+                        { item: 'Brownie Fudge', price: '$3.340', desc: '71% cacao' },
+                        { item: 'Cheesecake Oreo', price: '$5.370', desc: 'Frío con trozos de galleta' },
+                        { item: 'Torta Hojarasca', price: '$4.300', desc: 'Estilo argentino' }
+                    ],
+                    'Combos Dulces': [
+                        { item: 'Caja duo cita-al-dulce', price: '$13.770', desc: '1 pote helado + 2 brownies' },
+                        { item: 'Cookies Sundaes', price: '$16.670', desc: '1 pote + 5 mini cookies + 2 brownies' }
+                    ]
+                }
+            },
+            {
+                id: 'chocolatte',
+                name: 'CHOCOLATTE CAFETERÍA',
+                address: 'Manuel Montt 526, Providencia',
+                color: 'bg-burnt',
+                image: 'https://images.unsplash.com/photo-1559583305-286697245896?auto=format&fit=crop&q=80&w=800',
+                tag: 'Gourmet / Bistro',
+                summary: { forte: 'Ciabatta Gourmet', key: 'Sándwiches / Pizza', range: 'Medio-Alto' },
+                menu: {
+                    'Cafetería y Especiales': [
+                        { item: 'Espresso', price: '$2.200', desc: 'Sencillo' },
+                        { item: 'Affogato', price: '$3.900', desc: 'Helado vainilla + espresso' },
+                        { item: 'Chocogato', price: '$3.900', desc: 'Helado chocolate + espresso' }
+                    ],
+                    'Sándwiches Gourmet': [
+                        { item: 'D\' Lucía', price: '$7.500', desc: 'Pollo, pimentón y mayonesa en ciabatta' },
+                        { item: 'D\' Italia', price: '$8.000', desc: 'Carne/Pollo, palta, cherry' },
+                        { item: 'I\'l Glotonni', price: '$9.500', desc: 'Carne, palta, queso, pimentón, cherry, aceitunas' }
+                    ],
+                    'Otras Ofertas': [
+                        { item: 'Pizzas Medianas', price: '$6.900', desc: 'Pepperoni, Veggie, 4 Quesos' },
+                        { item: 'Ensaladas', price: '$7.900', desc: 'Italiana, Pollo, Camarón' }
+                    ]
+                }
+            },
+            {
+                id: 'blackmamba',
+                name: 'Café Black Mamba',
+                address: 'Eliodoro Yáñez 1228, Providencia',
+                color: 'bg-espresso',
+                image: 'https://images.unsplash.com/photo-1442546791659-555a5d7878c0?auto=format&fit=crop&q=80&w=800',
+                tag: 'Experimental',
+                summary: { forte: 'Sando Japonés', key: 'Huevos Turcos', range: 'Premium' },
+                menu: {
+                    'Cafés de Autor': [
+                        { item: 'Flat White', price: '$3.100', desc: 'Espresso doble y leche' },
+                        { item: 'Salted Caramel Latte', price: '$4.000', desc: 'Mezcla vegana de caramelo' },
+                        { item: 'Hojicha Latte', price: '$5.500', desc: 'Té verde tostado' }
+                    ],
+                    'Desayunos Disruptivos': [
+                        { item: 'Huevos Turcos', price: '$7.900', desc: 'Ricotta, yogurt, huevos mollet, pesto tomate' },
+                        { item: 'Mamba al Plato', price: '$8.900', desc: 'Huevos revueltos, palta, encurtidos, ricotta' },
+                        { item: 'Tostón Huevón', price: '$6.900', desc: 'Tostada XL, ricotta, huevo mollet' }
+                    ],
+                    'Sándwiches Sando': [
+                        { item: 'Papo', price: '$6.800', desc: 'Pollo pochado, palta, lactonesa verde' },
+                        { item: 'Tofu Sando', price: '$7.000', desc: 'Apanado en panko, asian slaw (VEGANO)' },
+                        { item: 'Carnuo Sando', price: '$6.900', desc: 'Pastrami, jamón, cebolla encurtida' }
+                    ]
+                }
+            },
+            {
+                id: 'cafe1',
+                name: 'Café 1',
+                address: 'Manuel Montt 516, Providencia',
+                color: 'bg-coffee',
+                image: 'https://images.unsplash.com/photo-1497933323515-19a73650719e?auto=format&fit=crop&q=80&w=800',
+                tag: 'Health Focus',
+                summary: { forte: 'Blue Matcha / Gluten Free', key: 'Galletones Especiales', range: 'Medio' },
+                menu: {
+                    'Bebidas Especiales': [
+                        { item: 'Té Matcha', price: '$3.000', desc: 'Sencillo' },
+                        { item: 'Blue Matcha Latte', price: '$3.900', desc: 'Té azul con leche' },
+                        { item: 'Teteras Variadas', price: '$4.000', desc: 'Chai, Ceylon, etc.' }
+                    ],
+                    'Sándwiches y Dulces': [
+                        { item: 'Ciabatta Italiana', price: '$5.000', desc: 'Clásica' },
+                        { item: 'Galletones Sin Gluten', price: '$2.700', desc: 'Doble Chocolate, Spicy Chai, Almendra' },
+                        { item: 'Pie de Limón', price: '$4.000', desc: 'Tarta artesanal' }
+                    ]
+                }
+            },
+            {
+                id: 'draga',
+                name: 'Draga Coffee',
+                address: 'Román Díaz 56, Providencia',
+                color: 'bg-sage',
+                image: 'https://images.unsplash.com/photo-1501339847251-edf9fB-1?auto=format&fit=crop&q=80&w=800',
+                tag: 'Boutique',
+                summary: { forte: 'Pan Brioche / Masa Madre', key: 'Tostadas Gourmet', range: 'Medio-Alto' },
+                menu: {
+                    'Tostadas y Salados': [
+                        { item: 'Berenjena Asada', price: '$6.500', desc: 'Tostada vegana con ajo chilote' },
+                        { item: 'Palta Huevo', price: '$6.500', desc: 'Huevo frito sobre palta' },
+                        { item: 'Salmón Curado', price: '$6.500', desc: 'Con palta y cebolla crujiente' }
+                    ],
+                    'Dulces y Cafés': [
+                        { item: 'Banana Bread', price: '$2.600', desc: 'Tostado con reducción espresso' },
+                        { item: 'Espresso Doble', price: '$2.200', desc: 'Sencillo' },
+                        { item: 'Flat White', price: '$3.200', desc: 'Doble espresso y leche' }
+                    ]
+                }
+            },
+            {
+                id: 'kalia',
+                name: 'Kalia Coffee',
+                address: 'General del Canto 304, Providencia',
+                color: 'bg-latte',
+                image: 'https://images.unsplash.com/photo-1497515619784-4e3e72918828?auto=format&fit=crop&q=80&w=800',
+                tag: 'Wellness',
+                summary: { forte: 'Brunch Completo', key: 'Pastelería Sin Azúcar', range: 'Medio-Alto' },
+                menu: {
+                    'Brunch Experience': [
+                        { item: 'Brunch Kalia', price: '$11.900', desc: 'Jugo + café + tostadas/bagel + postre' },
+                        { item: 'Tostadas Kalia', price: '$5.800', desc: 'Masa madre, huevo, palta, jamón serrano' },
+                        { item: 'Bagel Salmón', price: '$5.600', desc: 'Queso crema, alcaparras, lechuga' }
+                    ],
+                    'Pastelería Saludable': [
+                        { item: 'Cheesecake Limón', price: '$5.500', desc: 'Sin azúcar' },
+                        { item: 'Tiramisú', price: '$5.500', desc: 'Sin azúcar' },
+                        { item: 'Mini Cake Red Velvet', price: '$5.500', desc: 'Sin azúcar' }
+                    ]
+                }
+            },
+            {
+                id: 'qila',
+                name: 'Qila Cafe',
+                address: 'Av. Pocuro 1821, Providencia',
+                color: 'bg-coffee',
+                image: 'https://images.unsplash.com/photo-1495470723347-b2851782bC-X?auto=format&fit=crop&q=80&w=800',
+                tag: 'Creative',
+                summary: { forte: 'Mocktails Café', key: 'Especialidad Cold Brew', range: 'Medio' },
+                menu: {
+                    'Café de Especialidad': [
+                        { item: 'Espresso', price: '$2.200', desc: 'Sencillo' },
+                        { item: 'Americano', price: '$2.350', desc: 'Sabor suave' },
+                        { item: 'Latte', price: '$3.200', desc: 'Leche vaporizada' }
+                    ],
+                    'Mocktails & Signature': [
+                        { item: 'Espresso Tonic', price: '$3.500', desc: 'Refrescante' },
+                        { item: 'Cold Brew', price: '$3.800', desc: 'Extracción lenta' },
+                        { item: 'Orange Spicy', price: '$5.000', desc: 'Cítrico y picante' }
+                    ]
+                }
+            },
+            {
+                id: 'impo',
+                name: 'Impo Restobar',
+                address: 'Alférez Real 1485, Providencia',
+                color: 'bg-burnt',
+                image: 'https://images.unsplash.com/photo-1513104890138-e48239S-S?auto=format&fit=crop&q=80&w=800',
+                tag: 'Gastronomic',
+                summary: { forte: 'Pizzas Artesanales', key: 'Antipastos', range: 'Medio-Alto' },
+                menu: {
+                    'Pizzas Artesanales': [
+                        { item: 'Margherita', price: '$11.990', desc: 'Tomate y albahaca' },
+                        { item: 'Pepperonni', price: '$11.990', desc: 'Clásica americana' },
+                        { item: 'Prosciutto', price: '$13.990', desc: 'Premium' }
+                    ],
+                    'Antipastos': [
+                        { item: 'Caprese', price: '$5.490', desc: 'Tomate, mozzarella, albahaca' },
+                        { item: 'Empanadas Queso', price: '$7.490', desc: '5 unidades' }
+                    ]
+                }
+            },
+            {
+                id: 'chococafe',
+                name: 'ChocoCafe Providencia',
+                address: 'Alférez Real 1351, Providencia',
+                color: 'bg-espresso',
+                image: 'https://images.unsplash.com/photo-1509042239864-6350458f54ed?auto=format&fit=crop&q=80&w=800',
+                tag: 'Variety',
+                summary: { forte: 'Menú Diverso', key: 'Waffles & Burgers', range: 'Medio' },
+                menu: {
+                    'Cafetería y Fríos': [
+                        { item: 'Americano', price: '$2.990', desc: 'Sencillo' },
+                        { item: 'Latte', price: '$4.590', desc: 'Taza grande' },
+                        { item: 'Café Helado', price: '$6.790', desc: 'Helado vainilla + espresso' }
+                    ],
+                    'Comida y Fast Food': [
+                        { item: 'Burger Monster', price: '$10.490', desc: 'Doble carne, salsa pepinillo' },
+                        { item: 'Pizza Margarita', price: '$11.990', desc: 'Artesanal' },
+                        { item: 'Lomo a la plancha', price: '$14.490', desc: 'Plato fuerte' }
+                    ],
+                    'Postres y Waffles': [
+                        { item: 'Waffle Nutella', price: '$6.990', desc: 'Plátano y frutilla' },
+                        { item: 'Brownie con Helado', price: '$5.390', desc: 'Con nuez' }
+                    ]
+                }
+            }
+        ];
+
+        function renderCards() {
+            const container = document.querySelector('#directorio .grid');
+            container.innerHTML = competitors.map(comp => `
+                <div class="competitor-card group editorial-reveal cursor-pointer" onclick="openModal('${comp.id}')">
+                    <div class="relative h-64 overflow-hidden rounded-2xl mb-6">
+                        <img src="${comp.image}" class="card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out opacity-80" alt="${comp.name}">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/70 via-espresso/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="text-xs uppercase font-bold tracking-widest bg-white/20 backdrop-blur-md px-2 py-1 rounded">${comp.tag}</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-2 group-hover:text-coffee transition-colors">${comp.name}</h3>
+                    <p class="text-sm text-stone-500 mb-6 flex items-center"><i class="fas fa-location-dot mr-2 text-coffee"></i> ${comp.address}</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm border-b border-stone-100 py-2">
+                            <span class="text-stone-400 italic">Fuerte en:</span>
+                            <span class="font-semibold">${comp.summary.forte}</span>
+                        </div>
+                        <div class="flex justify-between text-sm border-b border-stone-100 py-2">
+                            <span class="text-stone-400 italic">Producto Clave:</span>
+                            <span class="font-semibold">${comp.summary.key}</span>
+                        </div>
+                        <div class="flex justify-between text-sm border-b border-stone-100 py-2">
+                            <span class="text-stone-400 italic">Rango:</span>
+                            <span class="font-semibold">${comp.summary.range}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            initObserver();
+        }
+
+        function openModal(id) {
+            const comp = competitors.find(c => c.id === id);
+            if (!comp) return;
+
+            const modal = document.getElementById('menu-modal');
+            const title = document.getElementById('modal-title');
+            const address = document.getElementById('modal-address');
+            const content = document.getElementById('modal-content');
+
+            title.innerText = comp.name;
+            address.innerHTML = `<i class="fas fa-location-dot mr-2 text-coffee"></i> ${comp.address}`;
+
+            let menuHtml = '';
+            for (const [category, items] of Object.entries(comp.menu)) {
+                menuHtml += `
+                    <div class="space-y-6">
+                        <h4 class="font-display text-2xl font-bold text-coffee border-b-2 border-coffee/20 pb-2 inline-block">${category}</h4>
+                        <div class="space-y-4">
+                            ${items.map(item => `
+                                <div class="flex flex-col group/item">
+                                    <div class="flex justify-between items-baseline">
+                                        <span class="font-bold text-espresso group-hover/item:text-coffee transition-colors">${item.item}</span>
+                                        <span class="font-display font-bold text-burnt">${item.price}</span>
+                                    </div>
+                                    <p class="text-sm text-stone-400 italic">${item.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            content.innerHTML = menuHtml;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.querySelector('div:nth-child(2)').classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('menu-modal');
+            modal.querySelector('div:nth-child(2)').classList.add('translate-y-10', 'opacity-0');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 400);
+        }
+
+        function initObserver() {
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.editorial-reveal').forEach(el => observer.observe(el));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCards();
+            initObserver();
+        });
+    </script>
+</body>
+</html>
